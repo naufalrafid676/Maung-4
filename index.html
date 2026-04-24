@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Pelayanan Sosial | Mewujudkan Kesejahteraan Masyarakat</title>
+  <!-- Google Fonts: Modern & Elegan -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+  <!-- Font Awesome 6 (Ikon modern) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(135deg, #e2f0fc 0%, #d0e6f5 100%);
+      color: #0a3348;
+      scroll-behavior: smooth;
+    }
+
+    /* luxury shadow & glass effect helpers */
+    .glass-panel {
+      background: rgba(255, 255, 255, 0.75);
+      backdrop-filter: blur(10px);
+      border-radius: 2rem;
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      box-shadow: 0 20px 35px -12px rgba(0, 48, 68, 0.12);
+    }
+
+    /* custom scrollbar premium */
+    ::-webkit-scrollbar {
+      width: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #cde1ef;
+      border-radius: 10px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1f6e97;
+      border-radius: 10px;
+    }
+
+    /* Navbar Sticky + efek modern */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 6%;
+      background: rgba(250, 252, 255, 0.85);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(30, 111, 159, 0.18);
+      transition: all 0.3s ease;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.02);
+    }
+    .navbar.scrolled {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(20px);
+      box-shadow: 0 12px 28px -10px rgba(0, 55, 80, 0.12);
+      padding: 0.7rem 6%;
+    }
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 1.8rem;
+      background: linear-gradient(130deg, #0b5275, #1b7eab);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      letter-spacing: -0.3px;
+    }
+    .nav-links {
+      display: flex;
+      gap: 2.2rem;
+      list-style: none;
+    }
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 500;
+      color: #155d7c;
+      transition: 0.2s;
+      font-size: 1rem;
+      position: relative;
+    }
+    .nav-links a:hover {
+      color: #0072a3;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+      width: 0%;
+      height: 2px;
+      background: linear-gradient(90deg, #258fc2, #6bb5d9);
+      transition: 0.25s;
+    }
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+    .menu-icon {
+      display: none;
+      font-size: 1.7rem;
+      color: #1a668b;
+      cursor: pointer;
+    }
+
+    /* Hero / Header Section Mewah */
+    .hero {
+      min-height: 85vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background: radial-gradient(ellipse at 30% 40%, rgba(180, 220, 250, 0.5), rgba(200, 230, 252, 0.3)), 
+                  linear-gradient(115deg, #d2e9ff, #c2e2f8);
+      margin: 2rem 2rem 2rem 2rem;
+      border-radius: 3rem;
+      box-shadow: 0 35px 45px -20px rgba(0, 58, 80, 0.3);
+      transition: all 0.3s;
+    }
+    .hero-content {
+      max-width: 800px;
+      padding: 2.8rem 2rem;
+    }
+    .hero-content h1 {
+      font-size: 4.5rem;
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      background: linear-gradient(125deg, #094f73, #1e7aa8);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 1rem;
+    }
+    .hero-content p {
+      font-size: 1.4rem;
+      font-weight: 400;
+      color: #175e81;
+      margin-bottom: 2rem;
+      letter-spacing: -0.2px;
+    }
+    .hero-badge {
+      background: rgba(255, 255, 250, 0.7);
+      backdrop-filter: blur(6px);
+      display: inline-block;
+      padding: 0.6rem 1.8rem;
+      border-radius: 40px;
+      font-weight: 500;
+      color: #065a80;
+      border: 1px solid rgba(255,255,245,0.9);
+      font-size: 0.95rem;
+    }
+
+    /* Section umum */
+    .section {
+      padding: 5rem 6% 4rem;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+    .section-title {
+      font-size: 2.3rem;
+      font-family: 'Playfair Display', serif;
+      font-weight: 600;
+      color: #0c5172;
+      margin-bottom: 2rem;
+      position: relative;
+      display: inline-block;
+    }
+    .section-title:after {
+      content: '';
+      position: absolute;
+      bottom: -12px;
+      left: 0;
+      width: 70px;
+      height: 3px;
+      background: linear-gradient(90deg, #2c8dbb, #a9d2f0);
+      border-radius: 4px;
+    }
+
+    /* Cards Layanan modern */
+    .cards-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      justify-content: center;
+      margin-top: 2rem;
+    }
+    .service-card {
+      background: white;
+      border-radius: 2rem;
+      padding: 2rem 1.5rem;
+      width: 260px;
+      text-align: center;
+      transition: all 0.35s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+      box-shadow: 0 18px 30px -12px rgba(0, 0, 0, 0.06);
+      border: 1px solid rgba(65, 155, 195, 0.2);
+    }
+    .service-card:hover {
+      transform: translateY(-12px) scale(1.02);
+      box-shadow: 0 30px 40px -16px rgba(20, 100, 130, 0.25);
+      border-color: #85c1e0;
+    }
+    .service-icon {
+      font-size: 3rem;
+      color: #297faa;
+      margin-bottom: 1rem;
+    }
+    .service-card h3 {
+      font-size: 1.45rem;
+      font-weight: 600;
+      margin: 0.8rem 0;
+      color: #0e5779;
+    }
+
+    /* Tentang Kami */
+    .about-card {
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(5px);
+      border-radius: 2rem;
+      padding: 2rem;
+      margin: 1rem 0;
+      box-shadow: 0 12px 22px -12px rgba(0,0,0,0.05);
+    }
+    .about-text {
+      font-size: 1.08rem;
+      line-height: 1.55;
+      color: #195e7e;
+    }
+    .info-detail {
+      margin-top: 1.8rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      background: #eaf4fc;
+      padding: 1.2rem 1.8rem;
+      border-radius: 1.8rem;
+    }
+
+    /* Form Pengaduan interaktif */
+    .form-container {
+      background: white;
+      border-radius: 2rem;
+      padding: 2rem;
+      margin-top: 1rem;
+      box-shadow: 0 20px 30px -14px rgba(0, 55, 75, 0.1);
+      border: 1px solid #cde4f0;
+    }
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+    .form-group label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 500;
+      color: #145c7a;
+    }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%;
+      padding: 0.9rem 1.2rem;
+      border-radius: 1.2rem;
+      border: 1px solid #c7dfec;
+      background: #fefeff;
+      font-family: 'Inter', sans-serif;
+      transition: 0.2s;
+      font-size: 0.95rem;
+    }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+      outline: none;
+      border-color: #3090be;
+      box-shadow: 0 0 0 3px rgba(48, 144, 190, 0.2);
+    }
+    .btn-submit {
+      background: linear-gradient(100deg, #1b6f97, #2583b0);
+      border: none;
+      padding: 0.9rem 2rem;
+      border-radius: 3rem;
+      font-weight: 600;
+      color: white;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.25s;
+      box-shadow: 0 5px 12px rgba(0,0,0,0.05);
+      width: 100%;
+      max-width: 260px;
+    }
+    .btn-submit:hover {
+      transform: scale(1.02);
+      background: linear-gradient(100deg, #146282, #1f79a3);
+      box-shadow: 0 10px 20px -5px rgba(23, 105, 135, 0.4);
+    }
+    .notification {
+      margin-top: 1.2rem;
+      padding: 0.9rem;
+      border-radius: 1.5rem;
+      background: #e0f0e6;
+      color: #1b6b4a;
+      text-align: center;
+      font-weight: 500;
+      display: none;
+    }
+    .notification.show {
+      display: block;
+      animation: fadeSlide 0.3s ease;
+    }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(-8px);}
+      to { opacity: 1; transform: translateY(0);}
+    }
+
+    /* Kontak Grid */
+    .contact-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      margin-top: 1.8rem;
+    }
+    .contact-item {
+      flex: 1;
+      min-width: 200px;
+      background: white;
+      border-radius: 1.8rem;
+      padding: 1.5rem;
+      text-align: center;
+      transition: all 0.2s;
+      box-shadow: 0 5px 14px rgba(0, 0, 0, 0.03);
+      border: 1px solid #cde0ec;
+    }
+    .contact-item i {
+      font-size: 2rem;
+      color: #237ea8;
+      margin-bottom: 0.7rem;
+    }
+    .contact-item h4 {
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+    }
+    .contact-item p {
+      color: #1b6f92;
+    }
+
+    /* Footer */
+    footer {
+      background: linear-gradient(100deg, #cde3f0, #bdd7e8);
+      padding: 2rem 6%;
+      margin-top: 3rem;
+      border-top-left-radius: 2.5rem;
+      border-top-right-radius: 2.5rem;
+      text-align: center;
+      color: #135e7e;
+    }
+
+    /* Animasi fade-up */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive */
+    @media (max-width: 880px) {
+      .nav-links {
+        position: fixed;
+        top: 72px;
+        left: -100%;
+        background: rgba(255, 255, 255, 0.98);
+        backdrop-filter: blur(25px);
+        width: 70%;
+        height: 100vh;
+        flex-direction: column;
+        align-items: center;
+        padding-top: 3rem;
+        gap: 2rem;
+        transition: 0.3s;
+        box-shadow: 4px 0 30px rgba(0,0,0,0.1);
+        border-radius: 0 2rem 2rem 0;
+      }
+      .nav-links.active {
+        left: 0;
+      }
+      .menu-icon {
+        display: block;
+      }
+      .hero-content h1 {
+        font-size: 3rem;
+      }
+      .hero {
+        margin: 1rem;
+        border-radius: 2rem;
+      }
+      .section {
+        padding: 3rem 1.5rem;
+      }
+      .btn-submit {
+        max-width: 100%;
+      }
+    }
+    @media (max-width: 500px) {
+      .hero-content h1 {
+        font-size: 2.2rem;
+      }
+      .hero-content p {
+        font-size: 1.1rem;
+      }
+      .service-card {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar" id="navbar">
+  <div class="logo">PelayananSosial</div>
+  <div class="menu-icon" id="menuToggle">
+    <i class="fas fa-bars"></i>
+  </div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#layanan">Layanan</a></li>
+    <li><a href="#tentang">Tentang Kami</a></li>
+    <li><a href="#pengaduan">Pengaduan</a></li>
+    <li><a href="#kontak">Kontak</a></li>
+  </ul>
+</nav>
+
+<!-- Hero Section dengan gradasi mewah -->
+<section id="home" class="hero">
+  <div class="hero-content fade-up">
+    <h1>Pelayanan Sosial</h1>
+    <p>Mewujudkan Kesejahteraan Masyarakat</p>
+    <div class="hero-badge">
+      <i class="fas fa-dove"></i>  Integritas & Kepedulian
+    </div>
+  </div>
+</section>
+
+<!-- Layanan Section -->
+<section id="layanan" class="section">
+  <h2 class="section-title fade-up">Layanan Premium</h2>
+  <div class="cards-grid">
+    <div class="service-card fade-up"><div class="service-icon"><i class="fas fa-hand-holding-heart"></i></div><h3>Bantuan Sosial</h3><p>Bantuan darurat, sembako, dan tunjangan berkala.</p></div>
+    <div class="service-card fade-up"><div class="service-icon"><i class="fas fa-users"></i></div><h3>Konseling Individu & Keluarga</h3><p>Dukungan psikososial & mediasi keluarga.</p></div>
+    <div class="service-card fade-up"><div class="service-icon"><i class="fas fa-chalkboard-user"></i></div><h3>Pemberdayaan Masyarakat</h3><p>Pelatihan usaha & soft skill untuk kemandirian.</p></div>
+    <div class="service-card fade-up"><div class="service-icon"><i class="fas fa-hospital-user"></i></div><h3>Rehabilitasi Sosial</h3><p>Pemulihan korban bencana & penyandang masalah sosial.</p></div>
+  </div>
+</section>
+
+<!-- Tentang Kami -->
+<section id="tentang" class="section">
+  <h2 class="section-title fade-up">Tentang Kami</h2>
+  <div class="about-card fade-up">
+    <p class="about-text"><strong>Pelayanan Sosial</strong> hadir untuk memberikan solusi humanis dan profesional dalam mengentaskan kesenjangan sosial. Dengan prinsip keterbukaan, kami membantu masyarakat mencapai kesejahteraan melalui program bantuan, konseling, pemberdayaan, dan rehabilitasi yang berkelanjutan.</p>
+    <div class="info-detail">
+      <div><i class="fas fa-users-between"></i> <strong>Website oleh:</strong> Kelompok 5</div>
+      <div><i class="fas fa-user-tie"></i> <strong>Nama:</strong> Maung</div>
+    </div>
+  </div>
+</section>
+
+<!-- Section PENGADUAN / LAPORAN dengan Form Interaktif -->
+<section id="pengaduan" class="section">
+  <h2 class="section-title fade-up">Pengaduan & Laporan Masyarakat</h2>
+  <div class="form-container fade-up">
+    <form id="complaintForm">
+      <div class="form-group">
+        <label><i class="fas fa-user"></i> Nama Lengkap</label>
+        <input type="text" id="fullname" placeholder="Nama lengkap Anda" required>
+      </div>
+      <div class="form-group">
+        <label><i class="fas fa-phone-alt"></i> Nomor Telepon</label>
+        <input type="tel" id="phone" placeholder="0812xxxxxx" required>
+      </div>
+      <div class="form-group">
+        <label><i class="fas fa-location-dot"></i> Alamat</label>
+        <input type="text" id="address" placeholder="Alamat lengkap" required>
+      </div>
+      <div class="form-group">
+        <label><i class="fas fa-list"></i> Jenis Laporan</label>
+        <select id="reportType">
+          <option value="Keluhan">Keluhan</option>
+          <option value="Pengaduan">Pengaduan</option>
+          <option value="Permohonan Bantuan">Permohonan Bantuan</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label><i class="fas fa-pen-alt"></i> Isi Laporan</label>
+        <textarea id="message" rows="4" placeholder="Tulis laporan / keluhan / permohonan bantuan secara jelas..." required></textarea>
+      </div>
+      <button type="submit" class="btn-submit"><i class="fas fa-paper-plane"></i> Kirim Laporan</button>
+      <div id="notificationMsg" class="notification"></div>
+    </form>
+  </div>
+</section>
+
+<!-- Kontak + Ikon modern -->
+<section id="kontak" class="section">
+  <h2 class="section-title fade-up">Hubungi Kami</h2>
+  <div class="contact-grid">
+    <div class="contact-item fade-up"><i class="fas fa-phone-alt"></i><h4>Layanan 24 Jam</h4><p>0812-8748-801</p></div>
+    <div class="contact-item fade-up"><i class="fas fa-map-marker-alt"></i><h4>Kantor Utama</h4><p>Jl. Ir. H Djuanda No. 367</p></div>
+    <div class="contact-item fade-up"><i class="fas fa-envelope"></i><h4>Email Resmi</h4><p>Maung367@gmail.com</p></div>
+    <div class="contact-item fade-up"><i class="fas fa-globe"></i><h4>Media Sosial</h4><p>@pelayanansosial_maung</p></div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <p>© 2026 Pelayanan Sosial</p>
+  <p style="margin-top: 6px; font-size: 0.85rem;">Dibuat oleh <strong>Kelompok 5 Maung</strong> | Mewujudkan kesejahteraan bersama</p>
+</footer>
+
+<script>
+  // Sticky navbar luxury effect
+  window.addEventListener('scroll', () => {
+    const navbar = document.getElementById('navbar');
+    if (window.scrollY > 30) navbar.classList.add('scrolled');
+    else navbar.classList.remove('scrolled');
+  });
+
+  // Mobile menu toggle
+  const menuToggle = document.getElementById('menuToggle');
+  const navLinks = document.getElementById('navLinks');
+  menuToggle.addEventListener('click', () => navLinks.classList.toggle('active'));
+  document.querySelectorAll('.nav-links a').forEach(link => {
+    link.addEventListener('click', () => navLinks.classList.remove('active'));
+  });
+
+  // Smooth scroll navbar links
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      e.preventDefault();
+      const targetId = this.getAttribute('href');
+      if (targetId === '#') return;
+      const target = document.querySelector(targetId);
+      if (target) {
+        const offset = 80;
+        const top = target.getBoundingClientRect().top + window.scrollY - offset;
+        window.scrollTo({ top, behavior: 'smooth' });
+      }
+    });
+  });
+
+  // Form Pengaduan dengan notifikasi interaktif
+  const form = document.getElementById('complaintForm');
+  const notifDiv = document.getElementById('notificationMsg');
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    // Ambil value untuk validasi sederhana
+    const name = document.getElementById('fullname').value.trim();
+    const phone = document.getElementById('phone').value.trim();
+    const address = document.getElementById('address').value.trim();
+    const reportMsg = document.getElementById('message').value.trim();
+
+    if (!name || !phone || !address || !reportMsg) {
+      notifDiv.textContent = '❌ Semua kolom harus diisi!';
+      notifDiv.style.background = "#ffe0db";
+      notifDiv.style.color = "#b13e3e";
+      notifDiv.classList.add('show');
+      setTimeout(() => notifDiv.classList.remove('show'), 3000);
+      return;
+    }
+
+    // Tampilkan notifikasi sukses (simulasi kirim)
+    notifDiv.textContent = '✅ Laporan berhasil dikirim! Tim kami akan segera menindaklanjuti.';
+    notifDiv.style.background = "#e0f2e9";
+    notifDiv.style.color = "#146b48";
+    notifDiv.classList.add('show');
+    
+    // reset form setelah 0.5 detik (opsional, biar user senang)
+    setTimeout(() => {
+      form.reset();
+      setTimeout(() => {
+        notifDiv.classList.remove('show');
+      }, 2800);
+    }, 300);
+  });
+
+  // Fade in on scroll Intersection Observer
+  const fadeElements = document.querySelectorAll('.fade-up');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.2, rootMargin: "0px 0px -20px 0px" });
+  
+  fadeElements.forEach(el => observer.observe(el));
+  // trigger after load
+  window.addEventListener('load', () => {
+    fadeElements.forEach(el => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top < window.innerHeight - 100) el.classList.add('visible');
+    });
+    if (window.scrollY > 30) document.getElementById('navbar').classList.add('scrolled');
+  });
+</script>
+</body>
+</html>
